@@ -1,0 +1,33 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid white;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+  font: inherit;
+  color: white;
+  background: black;
+  border: 1px solid white;
+}
+
+button {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  border-style: dashed;
+  cursor: not-allowed;
+}

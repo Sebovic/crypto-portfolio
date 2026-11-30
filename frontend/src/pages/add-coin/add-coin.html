@@ -1,0 +1,64 @@
+<h1>Add coin</h1>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<form novalidate (submit)="onSubmit($event)">
+  <label>
+    Name
+    <input type="text" placeholder="Bitcoin" [formField]="coinForm.name" />
+  </label>
+  @if (coinForm.name().touched()) {
+    @for (error of coinForm.name().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Symbol
+    <input type="text" placeholder="BTC" [formField]="coinForm.symbol" />
+  </label>
+  @if (coinForm.symbol().touched()) {
+    @for (error of coinForm.symbol().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Quantity
+    <input type="number" step="any" [formField]="coinForm.quantity" />
+  </label>
+  @if (coinForm.quantity().touched()) {
+    @for (error of coinForm.quantity().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Price per unit (EUR)
+    <input type="number" step="any" [formField]="coinForm.price" />
+  </label>
+  @if (coinForm.price().touched()) {
+    @for (error of coinForm.price().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Wallet
+    <select [formField]="coinForm.walletId">
+      <option value="">-- select a wallet --</option>
+      @for (wallet of wallets(); track wallet.id) {
+        <option [value]="wallet.id">{{ wallet.name }}</option>
+      }
+    </select>
+  </label>
+  @if (coinForm.walletId().touched()) {
+    @for (error of coinForm.walletId().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <button type="submit" [disabled]="coinForm().invalid()">Save</button>
+</form>
