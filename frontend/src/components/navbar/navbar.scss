@@ -1,0 +1,25 @@
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 16px;
+  padding: 12px;
+  border: 1px solid white;
+}
+
+a {
+  padding: 8px 12px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.active {
+  border-color: white;
+}
+
+.logo {
+  margin-right: auto;
+  font-weight: bold;
+}

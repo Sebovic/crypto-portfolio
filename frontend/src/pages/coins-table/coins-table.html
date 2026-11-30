@@ -1,0 +1,38 @@
+<h1>My coins</h1>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<p class="total">
+  Total portfolio value: <strong>{{ totalValue() | currency: 'EUR' }}</strong>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Symbol</th>
+      <th>Wallet</th>
+      <th>Quantity</th>
+      <th>Price per unit</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (coin of coins(); track coin.id) {
+      <tr>
+        <td>{{ coin.name }}</td>
+        <td>{{ coin.symbol }}</td>
+        <td>{{ getWalletName(coin.walletId) }}</td>
+        <td>{{ coin.quantity }}</td>
+        <td>{{ coin.price | currency: 'EUR' }}</td>
+        <td>{{ coin.quantity * coin.price | currency: 'EUR' }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">No coins.</td>
+      </tr>
+    }
+  </tbody>
+</table>
