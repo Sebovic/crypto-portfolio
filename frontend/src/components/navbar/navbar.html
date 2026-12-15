@@ -1,5 +1,11 @@
 <nav>
   <span class="logo">Crypto Portfolio</span>
-  <a routerLink="/coins" routerLinkActive="active">My coins</a>
-  <a routerLink="/add" routerLinkActive="active">Add coin</a>
+  @if (authService.isLoggedIn()) {
+    <a routerLink="/coins" routerLinkActive="active">My coins</a>
+    <a routerLink="/add" routerLinkActive="active">Add coin</a>
+    <span>{{ authService.username() }}</span>
+    <button type="button" (click)="logout()">Log out</button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="active">Log in</a>
+  }
 </nav>

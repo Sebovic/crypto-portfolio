@@ -1,0 +1,29 @@
+<h1>Log in</h1>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<form novalidate (submit)="onSubmit($event)">
+  <label>
+    Username
+    <input type="text" [formField]="loginForm.username" />
+  </label>
+  @if (loginForm.username().touched()) {
+    @for (error of loginForm.username().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <label>
+    Password
+    <input type="password" [formField]="loginForm.password" />
+  </label>
+  @if (loginForm.password().touched()) {
+    @for (error of loginForm.password().errors(); track error.kind) {
+      <small class="error">{{ error.message }}</small>
+    }
+  }
+
+  <button type="submit" [disabled]="loginForm().invalid()">Log in</button>
+</form>
